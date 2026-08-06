@@ -1,0 +1,16 @@
+# Python kesh fayllari
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual muhit
+venv/
+env/
+
+# Ma'lumotlar bazasi va media
+db.sqlite3
+media/
+
+# VS Code / IDE sozlamalari
+.vscode/
+.idea/

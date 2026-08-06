@@ -1,0 +1,46 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Savatcha - OnlineShop{% endblock %}
+
+{% block content %}
+<h2>Savatchangiz</h2>
+
+{% if items %}
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Mahsulot</th>
+                <th>Narxi</th>
+                <th>Soni</th>
+                <th>Jami</th>
+                <th>Amal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td>${{ item.product.discount_price|default:item.product.price }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>${{ item.get_total_price }}</td>
+                <td>
+                    <a href="{% url 'orders:cart_remove' item.id %}" class="btn btn-sm btn-outline-danger">O'chirish</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mt-4">
+    <h4>Umumiy summasi: <span class="text-primary">${{ total }}</span></h4>
+    <a href="{% url 'orders:checkout' %}" class="btn btn-success btn-lg">Buyurtma berish</a>
+</div>
+{% else %}
+<div class="text-center py-5">
+    <h4>Savatingiz bo'sh.</h4>
+    <a href="{% url 'products:product_list' %}" class="btn btn-primary mt-3">Xaridni boshlash</a>
+</div>
+{% endif %}
+{% endblock %}

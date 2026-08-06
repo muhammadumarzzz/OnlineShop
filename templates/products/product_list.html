@@ -1,0 +1,91 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Mahsulotlar Katalogi{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <div class="row">
+        
+        <!-- Yon tomondagi Filter Paneli -->
+        <div class="col-md-3 mb-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white fw-bold">
+                    <i class="bi bi-funnel"></i> Saralash va Qidiruv
+                </div>
+                <div class="card-body">
+                    <form method="get">
+                        <!-- Qidiruv maydoni -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Qidiruv</label>
+                            {{ filter.form.q }}
+                        </div>
+
+                        <!-- Kategoriya -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Kategoriya</label>
+                            {{ filter.form.category }}
+                        </div>
+
+                        <!-- Narx oralig'i -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Narx (so'm)</label>
+                            <div class="d-flex gap-2">
+                                {{ filter.form.min_price }}
+                                {{ filter.form.max_price }}
+                            </div>
+                        </div>
+
+                        <!-- Tugmalar -->
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-search"></i> Qidirish
+                            </button>
+                            <a href="{% url 'products:product_list' %}" class="btn btn-outline-secondary btn-sm">
+                                Filterni tozalash
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mahsulotlar ro'yxati -->
+        <div class="col-md-9">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="mb-0">Mahsulotlar</h4>
+                <span class="text-muted">Topildi: {{ products.count }} ta mahsulot</span>
+            </div>
+
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                {% for product in products %}
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0">
+                        {% if product.image %}
+                        <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 200px; object-fit: cover;">
+                        {% else %}
+                        <div class="bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                            <span class="text-muted">Rasm yo'q</span>
+                        </div>
+                        {% endif %}
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title fs-6 fw-bold">{{ product.name }}</h5>
+                            <p class="card-text text-muted small">{{ product.category.name }}</p>
+                            <div class="mt-auto d-flex justify-content-between align-items-center">
+                                <span class="fw-bold text-primary fs-5">{{ product.price }} so'm</span>
+                                <a href="{% url 'products:product_detail' product.id %}" class="btn btn-outline-primary btn-sm">Ko'rish</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12 text-center py-5">
+                    <i class="bi bi-emoji-frown display-4 text-muted"></i>
+                    <p class="mt-3 lead text-muted">Siz qidirgan mezonlar bo'yicha hech qanday mahsulot topilmadi.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
